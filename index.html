@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive bilingual (EN/FR), offline-first double-entry accounting simulator with randomized exercises and smart error diagnostics.">
+  <meta name="theme-color" content="#2563eb">
+  <title>DoubleEntry Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon.svg" alt="DoubleEntry Lab logo" class="brand-icon">
+        <div>
+          <h1 class="brand-title" id="appTitle">DoubleEntry Lab</h1>
+          <p class="brand-sub" id="appSubtitle">Simulateur bilingue de comptabilité en partie double.</p>
+          <span class="badge-offline" id="offlineBadge">Hors ligne · Stockage local</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="chip-btn primary-chip hidden" id="installBtn">Installer</button>
+        <button type="button" class="chip-btn" id="langBtn">FR / EN</button>
+        <button type="button" class="chip-btn" id="themeBtn">🌙 Sombre</button>
+      </div>
+    </header>
+
+    <section class="controls-grid" aria-label="Settings">
+      <div class="control-box">
+        <label class="control-label" for="modeSelect" id="modeLabel">Référentiel</label>
+        <select id="modeSelect"></select>
+      </div>
+      <div class="control-box">
+        <label class="control-label" for="currencySelect" id="currencyLabel">Devise</label>
+        <select id="currencySelect"></select>
+      </div>
+      <div class="stats-strip">
+        <div class="stats-group">
+          <span><span id="scoreLabel">Réussis</span>: <span class="stat-val" id="scoreVal">0</span></span>
+          <span><span id="streakLabel">Série</span>: <span class="stat-val" id="streakVal">0</span></span>
+        </div>
+        <label class="toggle-inline">
+          <input type="checkbox" id="showClassToggle" checked>
+          <span id="showClassLabel">Afficher Classe / Catégorie</span>
+        </label>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Modules"></nav>
+    <div class="subfilter-bar hidden" id="subFilterBar"></div>
+
+    <main id="workspaceSection">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="scenarioTitle">Énoncé de l'opération</h2>
+          <span class="case-tag" id="caseTag">OP-1</span>
+        </div>
+        <p class="scenario-text" id="scenarioText"></p>
+        <p class="rule-note" id="ruleNote"></p>
+      </article>
+
+      <section class="card">
+        <div class="journal-head">
+          <span id="journalHeadAcct">Compte</span>
+          <span class="num" id="journalHeadDr">Débit</span>
+          <span class="num" id="journalHeadCr">Crédit</span>
+          <span></span>
+        </div>
+        <div class="journal-rows" id="journalRows"></div>
+        <div class="add-line-wrap">
+          <button type="button" class="btn btn-ghost" id="addLineBtn">+ Ajouter une ligne</button>
+        </div>
+
+        <div class="totals-bar">
+          <div class="totals-nums">
+            <span><small id="totalsLabel">Totaux</small><span id="totalDrVal">$ 0.00</span> (Dr)</span>
+            <span><small>&nbsp;</small><span id="totalCrVal">$ 0.00</span> (Cr)</span>
+          </div>
+          <span class="balance-pill neutral" id="balancePill">—</span>
+        </div>
+
+        <div class="actions-primary">
+          <button type="button" class="btn btn-primary" id="checkBtn">Vérifier l'écriture</button>
+        </div>
+        <div class="actions-secondary">
+          <button type="button" class="btn btn-ghost" id="noEntryBtn">Aucune écriture</button>
+          <button type="button" class="btn btn-ghost" id="showSolBtn">Voir la solution</button>
+          <button type="button" class="btn btn-ghost" id="newExBtn">Nouvel exercice</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="feedbackSection">
+        <div class="feedback-box" id="feedbackBanner"></div>
+        <div id="solutionWrap" class="hidden"></div>
+      </section>
+    </main>
+
+    <section class="card hidden" id="errorsSection">
+      <div class="card-header">
+        <h2 class="card-title" id="errorLogTitle">Journal d'erreurs (Local)</h2>
+        <button type="button" class="btn btn-danger" id="clearLogBtn" style="min-height:36px;padding:6px 12px;font-size:0.82rem;">Vider le journal</button>
+      </div>
+      <div class="error-list" id="errorList"></div>
+    </section>
+
+    <footer class="app-footer">
+      <p id="footerMain">Conçu par Jefferson Fleuriné · Open Source (MIT)</p>
+      <p id="footerDisclaimer"></p>
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
